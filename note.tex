@@ -1,0 +1,142 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,microtype}
+\usepackage[a4paper,top=24mm,bottom=23.5mm,left=23mm,right=23mm]{geometry}
+\usepackage{xcolor}
+\definecolor{pine}{HTML}{08655F}
+\definecolor{navy}{HTML}{142F41}
+\definecolor{body}{HTML}{14232D}
+\definecolor{subtle}{HTML}{465663}
+\definecolor{wash}{HTML}{EDF6F4}
+\usepackage[colorlinks=true,linkcolor=pine,urlcolor=pine,citecolor=pine,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Counting binary 3 by 5 maximum rank distance codes},
+pdfauthor={Jitendra Prajapati (project direction) and OpenAI Codex (research and drafting)}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -.6ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex plus -.6ex minus -.2ex}{.8ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{pine}}}
+\makeatother
+\newtheoremstyle{main}{8pt}{8pt}{\itshape}{}{\color{pine}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\V}{V}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\res}[2]{#1|_{#2}}
+\newcommand{\la}[1]{\langle #1\rangle}
+\newcommand{\xu}{\mathcal X}
+\newcommand{\obs}{\mathcal C}
+\newcommand{\Missing}{\mathcal L}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\side}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\enspace}
+\setlist{leftmargin=1.65em,topsep=4pt,parsep=0pt,itemsep=4pt}
+\setlength{\parindent}{1.3em}\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{1pt}\linespread{1.058}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+\color{body}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+\noindent{\color{pine}\sffamily\bfseries RESEARCH NOTE\hspace{1em}/\hspace{1em}15 DECEMBER 2026}\par
+\vspace{11pt}
+\noindent{\sffamily\bfseries\color{navy}\fontsize{24}{27}\selectfont Counting binary $3\times 5$ maximum\\[2pt]rank distance codes\par}
+\vspace{10pt}
+\noindent{\sffamily\bfseries Jitendra Prajapati}\quad{\small Project direction and research context}\\
+{\sffamily\bfseries OpenAI Codex}\quad{\small AI-generated argument, computations and draft}
+\par\vspace{11pt}
+\noindent\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{%
+\textbf{Result.} Under invertible changes of input and output bases, there are exactly \textbf{390} binary linear $3\times5$ maximum rank distance codes of minimum distance three. We give an orbit count and a separate list of 390 representatives distinguished by traces. A count of labeled codes alone gives a lower bound of 376.}}\endgroup
+
+\section{The parameter and the comparison}
+The rectangular table in \href{https://arxiv.org/pdf/1808.08854v1\#page=6}{Sheekey, arXiv:1808.08854v1, \S3.3} lists 368 for these parameters. We use the correspondence in Theorem~4 of that preprint, which excludes transposition of the associated square matrices. This comparison concerns the 2018 preprint. We have not checked the table in the \href{https://doi.org/10.1007/s10623-019-00637-6}{journal version}.
+
+Work over $\F$. Each row of a codeword determines that word, since a nonzero difference has full row rank. A maximum code has 32 words. In the linear case use a variable $v\in\F^5$ to write the three rows as the transposes of $Xv,Yv,Zv$ for five-by-five matrices $X,Y,Z$. The rank condition is precisely that the seven nontrivial combinations of $X,Y,Z$ are invertible. Indeed, a dependence among rows at a nonzero $v$ says that the corresponding combination kills $v$.
+
+\side{What is identified.}
+Changing the parameter acts by common right multiplication and does not change the code. Output coordinates give common left multiplication. Row changes act by $\mathrm{GL}_3(2)$ on the ordered triple. If translations are admitted, a translate of a linear code that contains zero is that same code. There is no field automorphism to account for.
+
+\side{Normalization.}
+Use the first row as parameter. Every labeled code has exactly one triple $(I,A,B)$. After normalization, common left and right changes that preserve the first matrix act by simultaneous conjugacy on $(A,B)$. Thus we first form the conjugacy classes of admissible pairs. Replacing the three rows by any ordered basis of their span and normalizing again gives an action of $\mathrm{GL}_3(2)$ on those classes. These two stages are valid because the original row changes commute with the common left and right multiplications.
+
+The choices of side for normalization give the same class. Setting the first matrix to $I$ on the right gives $(YX^{-1},ZX^{-1})$, which is conjugate via $X$ to $(X^{-1}Y,X^{-1}Z)$. We use the latter for the fixed point calculation.
+\clearpage
+\section{Counting conjugacy classes of pairs}
+The characteristic polynomial of $A$ has no linear factor, since $A$ and $A+I$ are invertible. In degree five it is irreducible or a product of irreducibles of degrees two and three. It is square-free, so $A$ is cyclic. With $e_j$ denoting coordinate vectors numbered from zero, use the basis
+\[
+ T(v)=(v,Av,A^2v,A^3v,A^4v)
+\]
+for any cyclic vector $v$. The companion matrix in this basis sends $e_j$ to $e_{j+1}$ for $j<4$ and sends $e_4$ to the binary digits of an integer $c$, low bit first. The constant coefficient must be one, and the polynomial must be nonzero at one. The resulting eight choices are inequivalent.
+
+\side{Centralizers.}
+For this companion $A$, a commuting invertible matrix is determined by the image $v$ of $e_0$ and equals $T(v)$. Conversely every invertible $T(v)$ commutes with $A$ by the companion relation. Denote this group by $Z_A$. Its order is 31 or 21, also obtained as the number of units of the corresponding field or product of fields.
+
+\side{Finite calculation.}
+For each $c$ scan all $2^{25}$ matrices $B$. Keep $B$ precisely when
+\[
+ B,\qquad B+I,\qquad B+A,\qquad B+A+I
+\]
+are invertible. Count it as a representative if it is least among all $T^{-1}BT$ for $T\in Z_A$. The order compares the integer encodings with bit $5j+i$ in row $i$, column $j$, indexed from zero. An orbit with repeated minimizers contributes only once because the scan visits each $B$ exactly once.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$c$ (each listed value) & $|Z_A|$ & Admissible $B$ & Pair classes\\
+\midrule
+$3,17$ & 21 & 217,728 & 10,368\\
+$5,9,15,23,27,29$ & 31 & 219,136 & 7,096\\
+\midrule
+Total over eight companions & & 1,750,272 & 63,312\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\side{A lower bound without equivalence testing.}
+Put $g=|\mathrm{GL}_5(2)|=9{,}999{,}360$. Each companion represents $g/|Z_A|$ possible first matrices. The number of distinct labeled linear codes is therefore
+\[
+ 2\cdot217{,}728\,\frac{g}{21}+6\cdot219{,}136\,\frac{g}{31}
+ =631{,}453{,}777{,}920 .
+\]
+An orbit of codes has at most $168g$ members. Rounding the quotient up gives 376. The last column of the table strengthens this to $\lceil63{,}312/168\rceil=377$ before counting any nonidentity fixed points.
+\clearpage
+\section{The row action and a second check}
+For a changed triple $(X,Y,Z)$ let $M=X^{-1}Y$ and $N=X^{-1}Z$. It represents the original pair $(A,B)$ exactly when there is an invertible $T$ with $MT=TA$ and $NT=TB$. The first equation forces the columns of $T$ to be $v,Mv,\ldots,M^4v$ for some nonzero $v$. Test all 31 choices, including the last column equation and invertibility. Count a fixed pair class once if any choice works.
+
+The conjugacy types in $\mathrm{GL}_3(2)$ follow from rational canonical form. The two nonidentity unipotent types have centralizers of orders eight and four. The linear times irreducible quadratic type has centralizer of order three. Each irreducible cubic type has centralizer of order seven, and the two types are inverses with equal fixed counts. This gives the following complete calculation. The changed triples use the original letters $X,Y,Z$ before normalization.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+Order & Row operation & Elements & Fixed pair classes\\
+\midrule
+1 & $(X,Y,Z)$ & 1 & 63,312\\
+2 & $(X,Y,X+Z)$ & 21 & 0\\
+3 & $(X,Z,Y+Z)$ & 56 & 36\\
+4 & $(X,X+Y,Y+Z)$ & 42 & 0\\
+7 & $(Y,Z,X+Y)$ and inverse & 48 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The order-two count also follows from $\operatorname{tr}(B+I)\ne\operatorname{tr}(B)$, and squaring rules out order four. Burnside's lemma gives
+\[
+ \frac{63{,}312+56\cdot36+48\cdot4}{168}=\boxed{390}.
+\]
+
+\side{A separate lower certificate.}
+For each pair in \texttt{reps.txt}, verify all seven invertibilities. For each ordered basis $(X,Y,Z)$ of its span, put $U=X^{-1}Y$, $V=X^{-1}Z$ and $Q=U^2VUV^2$. Collect the eight traces of
+\[
+ U,\quad V,\quad UV,\quad U^2V,\quad UV^2,\quad Q,\quad UQ,\quad VQ.
+\]
+The multiset of 168 tuples is invariant. A basis change only permutes the bases, and common left and right multiplications induce simultaneous conjugacy after normalization. The 390 supplied multisets are pairwise distinct. No general completeness property of traces is needed.
+
+\side{Reproduction and scope.}
+\texttt{count.cpp} performs the orbit count without reading the list. \texttt{verify.py} checks the list without using companion matrices. Both checks were developed within this project, motivated by \href{https://arxiv.org/abs/2608.08478v2}{Prajapati's work on Ferrers codes}. Independent assessment is pending. We make no claim about the origin of the difference in the table.
+\end{document}
